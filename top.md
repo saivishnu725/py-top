@@ -8,6 +8,7 @@
 5. Process listing
 
 ```python
+# sample output
             SYSTEM MONITOR
 
 CPU Usage:        23.5%
@@ -24,4 +25,9 @@ PID     CPU%    MEM%    NAME
 5678    10.4    1.3     code
 9012    7.1     0.8     docker
 
+```
+
+```py
+# clear screen
+print("\033[H\033[J", end="")
 ```
