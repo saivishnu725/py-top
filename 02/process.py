@@ -32,11 +32,9 @@ print(f"PID\tMEM(kb)\t\tName")
 
 process_sorted = sorted(process, key=lambda item: item['mem'], reverse=True)
 idx = 0
-for i in process_sorted:
+for i in process_sorted[:5]:
     print(f"{i['pid']}\t{i['mem']}\t\t{i['name']}")
-    idx = idx + 1
-    if idx == 5:
-        break
+
 
 # python process.py
 # PID     Name            MEM
