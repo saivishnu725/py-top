@@ -18,16 +18,14 @@ def parse_mem():
             avail = int(line.split()[1])
         if total and avail:
             break
-    return kB_to_GiB(total), kB_to_GiB(avail)
+    total = kB_to_GiB(total)
+    avail = kB_to_GiB(avail)
+    # print(f"Total: {total:.2f}GB")
+    # print(f"Available: {avail:.2f}GB")
+    used = total - avail
+    # print(f"Used: {used:.2f}GB")
 
-total, avail = parse_mem()
-# print(f"Total: {total:.2f}GB")
-# print(f"Available: {avail:.2f}GB")
-
-used = total - avail
-# print(f"Used: {used:.2f}GB")
-
-print(f"Memory Usage: {used:.2f} GiB / {total:.2f} GiB")
+    print(f"Memory Usage: {used:.2f} GiB / {total:.2f} GiB")
 
 # python memory.py
 # Memory Usage: 5.55 GB / 8.05 GB
